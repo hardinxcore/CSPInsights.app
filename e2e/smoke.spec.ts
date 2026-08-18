@@ -18,3 +18,11 @@ test('upload zone supports keyboard activation', async ({ page }) => {
   await uploadZone.focus();
   await expect(uploadZone).toBeFocused();
 });
+
+test('footer identifies the deployed build', async ({ page }) => {
+  await page.goto('/');
+  const footer = page.locator('footer');
+  await expect(footer).toContainText(/CSP Insights v\d+\.\d+\.\d+/);
+  const commitLink = footer.getByRole('link', { name: /^[0-9a-f]{7}$/ });
+  await expect(commitLink).toHaveAttribute('href', /\/commit\/[0-9a-f]{7}$/);
+});

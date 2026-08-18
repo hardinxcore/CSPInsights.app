@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import type { Plugin } from 'vite'
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
@@ -82,6 +83,21 @@ const priceListPlugin = (): Plugin => ({
   },
 })
 
+// Build stamp shown in the footer, so the running deployment is identifiable.
+// GITHUB_SHA is set by Actions; local builds fall back to the checked-out
+// commit, and a checkout without git history degrades to 'unknown'.
+const packageVersion = JSON.parse(readFileSync(resolve('package.json'), 'utf8')).version as string
+
+const resolveCommit = (): string => {
+  const fromCI = process.env.GITHUB_SHA
+  if (fromCI) return fromCI.slice(0, 7)
+  try {
+    return execFileSync('git', ['rev-parse', '--short=7', 'HEAD'], { encoding: 'utf8' }).trim()
+  } catch {
+    return 'unknown'
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
@@ -114,4 +130,9 @@ export default defineConfig({
       },
     }),
   ],
+  define: {
+    __APP_VERSION__: JSON.stringify(packageVersion),
+    __APP_COMMIT__: JSON.stringify(resolveCommit()),
+    __APP_BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+  },
 })

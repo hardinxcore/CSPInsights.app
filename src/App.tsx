@@ -14,6 +14,7 @@ import { AppHeader, type AppView } from './components/AppHeader';
 import { generateDemoData } from './utils/demoData';
 import { initAnalytics, trackModuleView } from './utils/analytics';
 import './App.css';
+import { APP_COMMIT, APP_VERSION, commitUrl, formatBuildTime } from './utils/buildInfo';
 
 const AzureAnalyzer = lazy(() => import('./components/AzureAnalyzer').then(m => ({ default: m.AzureAnalyzer })));
 const NceAnalyzer = lazy(() => import('./components/NceAnalyzer').then(m => ({ default: m.NceAnalyzer })));
@@ -31,6 +32,8 @@ const tabButtonStyle = (active: boolean, activeColor = 'var(--accent-primary)'):
   borderTop: 'none', borderLeft: 'none', borderRight: 'none',
   borderBottom: active ? `2px solid ${activeColor}` : '2px solid transparent'
 });
+
+const buildCommitUrl = commitUrl();
 
 function App() {
   const {
@@ -261,7 +264,26 @@ function App() {
       </main>
 
       <footer style={{ textAlign: 'center', padding: '2rem 1rem 1rem', color: 'var(--text-tertiary)', fontSize: '0.8rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
-        <span>CSP Insights v1.2.0</span>
+        <span title={`Built ${formatBuildTime()}`}>
+          CSP Insights v{APP_VERSION}
+          {APP_COMMIT !== 'unknown' && (
+            <>
+              {' · '}
+              {buildCommitUrl ? (
+                <a
+                  href={buildCommitUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: 'inherit', fontFamily: 'monospace' }}
+                >
+                  {APP_COMMIT}
+                </a>
+              ) : (
+                <span style={{ fontFamily: 'monospace' }}>{APP_COMMIT}</span>
+              )}
+            </>
+          )}
+        </span>
         <span style={{ opacity: 0.4 }}>|</span>
         <a href="https://github.com/hardinxcore/cspinsights.app" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-tertiary)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
           GitHub <ExternalLink size={12} />
