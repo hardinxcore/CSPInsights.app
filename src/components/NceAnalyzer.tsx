@@ -4,6 +4,7 @@ import { useBillingStore } from '../store/billingStore';
 import { formatCurrency } from '../utils/format';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend } from 'recharts';
 import { AlertTriangle, Calendar, CheckCircle, Filter, X } from 'lucide-react';
+import { rowAmount } from '../utils/amount';
 
 export const NceAnalyzer: React.FC = () => {
     const { data } = useBillingStore();
@@ -45,7 +46,7 @@ export const NceAnalyzer: React.FC = () => {
 
         data.forEach(row => {
             const termRaw = (row.TermAndBillingCycle || '').toLowerCase();
-            const cost = row.Total || row.Subtotal || 0;
+            const cost = rowAmount(row);
 
             let category = 'Other';
 

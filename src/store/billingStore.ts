@@ -3,6 +3,7 @@ import type { BillingMeta, BillingRecord } from '../types/BillingData';
 import { loadBillingData, saveBillingData, clearBillingData, loadCustomerMetadata, saveCustomerMetadata } from '../utils/db';
 import { useSettingsStore } from './settingsStore';
 import { currencyLabel, currencyTotals, uniqueByKey } from '../utils/aggregation';
+import { rowAmount } from '../utils/amount';
 
 interface BillingState {
     data: BillingRecord[];
@@ -46,9 +47,9 @@ export const useBillingStore = create<BillingState>((set) => ({
 
     setData: (data: BillingRecord[]) => {
         const dedupedData = uniqueByKey(data, billingRecordKey);
-        const totalAmount = dedupedData.reduce((sum, r) => sum + (r.Total || r.Subtotal || 0), 0);
+        const totalAmount = dedupedData.reduce((sum, r) => sum + rowAmount(r), 0);
         const customersCount = new Set(dedupedData.map(r => r.CustomerName)).size;
-        const totalsByCurrency = currencyTotals(dedupedData, row => row.Currency || row.PricingCurrency, row => row.Total || row.Subtotal || 0);
+        const totalsByCurrency = currencyTotals(dedupedData, row => row.Currency || row.PricingCurrency, row => rowAmount(row));
         const meta = { totalRows: dedupedData.length, customersCount, totalAmount, currency: currencyLabel(totalsByCurrency), totalsByCurrency };
 
         saveBillingData(data, meta).catch((err) => {
@@ -63,8 +64,8 @@ export const useBillingStore = create<BillingState>((set) => ({
         set((state) => {
             const combinedData = [...state.data, ...newData];
             const dedupedData = uniqueByKey(combinedData, billingRecordKey);
-            const dedupedTotal = dedupedData.reduce((sum, r) => sum + (r.Total || r.Subtotal || 0), 0);
-            const totalsByCurrency = currencyTotals(dedupedData, row => row.Currency || row.PricingCurrency, row => row.Total || row.Subtotal || 0);
+            const dedupedTotal = dedupedData.reduce((sum, r) => sum + rowAmount(r), 0);
+            const totalsByCurrency = currencyTotals(dedupedData, row => row.Currency || row.PricingCurrency, row => rowAmount(row));
             const meta = { totalRows: dedupedData.length, customersCount: new Set(dedupedData.map(r => r.CustomerName)).size, totalAmount: dedupedTotal, currency: currencyLabel(totalsByCurrency), totalsByCurrency };
 
             saveBillingData(dedupedData, meta).catch((err) => {

@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import type { BillingRecord } from '../types/BillingData';
 import { ArrowUpRight, TrendingUp, AlertTriangle } from 'lucide-react';
 import { formatCurrency } from '../utils/format';
+import { rowAmount } from '../utils/amount';
 
 interface SeatRadarProps {
     currentData: BillingRecord[];
@@ -33,7 +34,7 @@ export const SeatRadar: React.FC<SeatRadarProps> = ({ currentData, previousData,
             const key = getKey(r);
             const existing = currentMap.get(key) || { qty: 0, cost: 0, cust: r.CustomerName, prod: r.ProductName };
             existing.qty += r.Quantity;
-            existing.cost += (r.Total || r.Subtotal || 0);
+            existing.cost += rowAmount(r);
             currentMap.set(key, existing);
         });
 
@@ -42,7 +43,7 @@ export const SeatRadar: React.FC<SeatRadarProps> = ({ currentData, previousData,
             const key = getKey(r);
             const existing = prevMap.get(key) || { qty: 0, cost: 0, cust: r.CustomerName, prod: r.ProductName };
             existing.qty += r.Quantity;
-            existing.cost += (r.Total || r.Subtotal || 0);
+            existing.cost += rowAmount(r);
             prevMap.set(key, existing);
         });
 

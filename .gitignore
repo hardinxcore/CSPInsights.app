@@ -33,3 +33,8 @@ dist-ssr
 
 # Local price-list ZIP archives; production files will be served from Azure Blob Storage
 /price-lists/
+
+# Playwright output
+/test-results/
+/playwright-report/
+/blob-report/

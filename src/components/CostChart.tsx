@@ -3,6 +3,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import type { BillingRecord } from '../types/BillingData';
 import { formatCurrencyShort as formatCurrency } from '../utils/format';
 import './CostChart.css';
+import { rowAmount } from '../utils/amount';
 
 interface CostChartProps {
     data: BillingRecord[];
@@ -17,7 +18,7 @@ export const CostChart: React.FC<CostChartProps> = ({ data }) => {
         const stats: Record<string, number> = {};
         data.forEach(r => {
             const key = r[groupBy] || 'Unknown';
-            stats[key] = (stats[key] || 0) + (r.Total || r.Subtotal || 0);
+            stats[key] = (stats[key] || 0) + rowAmount(r);
         });
 
         return Object.entries(stats)

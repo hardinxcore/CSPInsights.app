@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import type { BillingRecord } from '../../types/BillingData';
 import { calculateSellPrice } from '../../utils/pricing';
+import { rowAmount } from '../../utils/amount';
 
 /**
  * Encapsulates the Dashboard's filtering pipeline: invoice/tag/anomaly/search/column
@@ -110,7 +111,7 @@ export function useDashboardFilters(
         // Anomaly Filter
         if (showAnomaliesOnly) {
             result = result.filter(row => {
-                const amount = row.Total || row.Subtotal || 0;
+                const amount = rowAmount(row);
                 const typeLower = (row.ChargeType || '').toLowerCase();
                 return amount < 0 || typeLower.includes('refund') || typeLower.includes('cancel') || typeLower.includes('remove');
             });
@@ -137,7 +138,7 @@ export function useDashboardFilters(
 
                     let cellValue: any;
                     if (key === 'TotalAmount') {
-                        cellValue = (row.Total || row.Subtotal || 0);
+                        cellValue = rowAmount(row);
                     } else {
                         cellValue = row[key as keyof BillingRecord];
                     }
@@ -161,7 +162,7 @@ export function useDashboardFilters(
         let refundTotal = 0;
 
         filteredRows.forEach(r => {
-            const amount = r.Total || r.Subtotal || 0;
+            const amount = rowAmount(r);
             const sell = calculateSellPrice(r, globalMargin, marginRules);
 
             total += amount;

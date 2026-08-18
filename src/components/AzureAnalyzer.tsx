@@ -4,6 +4,7 @@ import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveCo
 import { useBillingStore } from '../store/billingStore';
 import { formatCurrency } from '../utils/format';
 import type { BillingRecord } from '../types/BillingData';
+import { rowAmount } from '../utils/amount';
 
 const COLORS = ['#0078D4', '#50E6FF', '#004578', '#B3B0AD', '#F2F2F2', '#0078D4', '#50E6FF', '#004578', '#B3B0AD'];
 
@@ -19,7 +20,7 @@ const AzureResourceDetail: React.FC<{
         let totalCost = 0;
 
         rows.forEach(r => {
-            const cost = r.Total || r.Subtotal || 0;
+            const cost = rowAmount(r);
             totalCost += cost;
 
             const cust = r.CustomerName || 'Unknown';
@@ -147,7 +148,7 @@ const AzureResourceDetail: React.FC<{
                                         {formatCurrency(r.UnitPrice)}
                                     </td>
                                     <td style={{ padding: '0.75rem', textAlign: 'right', fontFamily: 'monospace', fontWeight: 600 }}>
-                                        {formatCurrency(r.Total || r.Subtotal || 0)}
+                                        {formatCurrency(rowAmount(r))}
                                     </td>
                                     <td style={{ padding: '0.75rem', fontSize: '0.8rem', color: 'var(--text-tertiary)' }}>
                                         {r.ChargeStartDate ? new Date(r.ChargeStartDate).toLocaleDateString('nl-NL') : '-'} – {r.ChargeEndDate ? new Date(r.ChargeEndDate).toLocaleDateString('nl-NL') : '-'}
@@ -202,7 +203,7 @@ export const AzureAnalyzer: React.FC = () => {
                         value: 0
                     };
                 }
-                resources[name].value += (r.Total || r.Subtotal || 0);
+                resources[name].value += rowAmount(r);
             });
 
         return Object.values(resources).sort((a, b) => b.value - a.value);
@@ -243,7 +244,7 @@ export const AzureAnalyzer: React.FC = () => {
             });
         }
 
-        const totalCost = rows.reduce((sum, r) => sum + (r.Total || r.Subtotal || 0), 0);
+        const totalCost = rows.reduce((sum, r) => sum + rowAmount(r), 0);
 
         return { rows, totalCost };
     }, [azureRows, selectedCategory, selectedCustomer, selectedResource]);
@@ -258,7 +259,7 @@ export const AzureAnalyzer: React.FC = () => {
         const byCustomer: Record<string, number> = {};
 
         filteredStats.rows.forEach(r => {
-            const cost = r.Total || r.Subtotal || 0;
+            const cost = rowAmount(r);
 
             // Category
             let cat = r.ProductName || 'Uncategorized';

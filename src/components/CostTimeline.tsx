@@ -6,6 +6,7 @@ import {
 import { useBillingStore } from '../store/billingStore';
 import type { BillingRecord } from '../types/BillingData';
 import { TrendingUp, TrendingDown, Minus, ChevronUp, ChevronDown, X } from 'lucide-react';
+import { rowAmount } from '../utils/amount';
 
 // ── Category detection ─────────────────────────────────────────────────────────
 
@@ -44,7 +45,7 @@ function categorize(row: BillingRecord): Category {
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 
-function rowValue(r: BillingRecord): number { return r.Total ?? r.Subtotal ?? 0; }
+function rowValue(r: BillingRecord): number { return rowAmount(r); }
 
 function parseMonth(d: string): string | null {
     if (!d) return null;

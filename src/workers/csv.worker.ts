@@ -9,6 +9,9 @@ const normalizeHeader = (header: string): string => {
     return header.replace(/\s+/g, '');
 };
 
+const hasValue = (val: unknown): boolean =>
+    val !== undefined && val !== null && String(val).trim() !== '';
+
 self.onmessage = async (e: MessageEvent) => {
     if (e.data?.type === 'CANCEL') {
         cancelled = true;
@@ -64,6 +67,10 @@ self.onmessage = async (e: MessageEvent) => {
                                 const mapped = {
                                     ...row,
                                     CustomerName: row.CustomerName || row.CustomerDomainName,
+                                    // Record which amount column this export carries, so a
+                                    // Total of 0.00 stays 0 downstream instead of falling
+                                    // through to Subtotal (see utils/amount.ts).
+                                    Amount: hasValue(row.Total) ? row.Total : row.Subtotal,
                                     Quantity: row.Quantity || row.BillableQuantity,
                                     SourceFile: file.name,
                                     IsUnbilled: !row.InvoiceNumber && (file.name.toLowerCase().includes('unbilled') || !!row.ChargeType),

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { BillingRecord } from '../../types/BillingData';
 import { calculateSellPrice } from '../../utils/pricing';
+import { rowAmount } from '../../utils/amount';
 
 /**
  * Dynamic column sizing based on canvas measureText.
@@ -45,7 +46,7 @@ export function useColumnWidths(
                 const row = sortedRows[i];
                 let val = '';
 
-                if (col === 'TotalAmount') val = (row.Total || row.Subtotal || 0).toFixed(2);
+                if (col === 'TotalAmount') val = rowAmount(row).toFixed(2);
                 else if (col === 'SellPrice') val = calculateSellPrice(row, globalMargin, marginRules).toFixed(2);
                 else val = String(row[col as keyof BillingRecord] || '');
 

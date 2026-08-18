@@ -3,6 +3,7 @@ import type { BillingRecord } from '../types/BillingData';
 import { ChevronDown, ChevronRight, FileText, ArrowUp, ArrowDown } from 'lucide-react';
 import { calculateSellPrice } from '../utils/pricing';
 import { formatCurrency } from '../utils/format';
+import { rowAmount } from '../utils/amount';
 
 // Lazy: keeps @react-pdf/renderer out of the initial bundle
 const InvoicePreview = lazy(() => import('./InvoicePreview').then(m => ({ default: m.InvoicePreview })));
@@ -79,7 +80,7 @@ export const RebillingTable: React.FC<RebillingTableProps> = ({ rows, marginPerc
                 };
             }
 
-            const cost = row.Total || row.Subtotal || 0;
+            const cost = rowAmount(row);
             // Use centralized pricing logic which respects customer rules
             const sell = calculateSellPrice(row, marginPercent, marginRules);
 

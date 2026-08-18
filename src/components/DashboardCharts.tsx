@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
 import type { BillingRecord } from '../types/BillingData';
 import { formatCurrency } from '../utils/format';
+import { rowAmount } from '../utils/amount';
 
 // Brand Palette: Orange (#FE5000), Turquoise (#00B5E2), Grey (#5B6770), Light Grey (#AAB4BA)
 const COLORS = ['#FE5000', '#00B5E2', '#5B6770', '#AAB4BA', '#F0F0F0', '#E5F6FD'];
@@ -23,7 +24,7 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({ data, onFilter
         const productSplit: Record<string, number> = {};
 
         data.forEach(row => {
-            const cost = row.Total || row.Subtotal || 0;
+            const cost = rowAmount(row);
             const cust = row.CustomerName || 'Unknown';
             const prod = row.ProductName || 'Unknown';
 

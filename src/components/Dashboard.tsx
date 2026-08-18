@@ -27,6 +27,7 @@ import { InvoiceToggles } from './dashboard/InvoiceToggles';
 import { TagFilter } from './dashboard/TagFilter';
 import { VirtualizedTable } from './dashboard/VirtualizedTable';
 import { BulkActionsBar } from './dashboard/BulkActionsBar';
+import { rowAmount } from '../utils/amount';
 
 interface DashboardProps {
     data: ParseResult;
@@ -127,8 +128,8 @@ export const Dashboard: React.FC<DashboardProps> = ({ data, onReset, onClearData
             let bValue: any;
 
             if (sortConfig.key === 'TotalAmount') {
-                aValue = (a.Total || a.Subtotal || 0);
-                bValue = (b.Total || b.Subtotal || 0);
+                aValue = rowAmount(a);
+                bValue = rowAmount(b);
             } else if (sortConfig.key === 'SellPrice') {
                 aValue = calculateSellPrice(a, globalMargin, marginRules);
                 bValue = calculateSellPrice(b, globalMargin, marginRules);

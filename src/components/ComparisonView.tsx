@@ -6,6 +6,7 @@ import { loadSnapshot } from '../utils/db';
 import { formatCurrency } from '../utils/format';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, AreaChart, Area, Legend } from 'recharts';
 import { SeatRadar } from './SeatRadar';
+import { rowAmount } from '../utils/amount';
 
 interface ComparisonViewProps {
     currentData: BillingRecord[];
@@ -65,7 +66,7 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({ currentData }) =
                 name: `Invoice ${invNum}`,
                 date: params.date,
                 data: rows,
-                total: rows.reduce((sum, r) => sum + (r.Total || r.Subtotal || 0), 0)
+                total: rows.reduce((sum, r) => sum + rowAmount(r), 0)
             });
         });
 
@@ -77,7 +78,7 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({ currentData }) =
                 name: 'Unbilled / Estimate',
                 date: params.date,
                 data: noInvoiceData,
-                total: noInvoiceData.reduce((sum, r) => sum + (r.Total || r.Subtotal || 0), 0)
+                total: noInvoiceData.reduce((sum, r) => sum + rowAmount(r), 0)
             });
         }
 
@@ -89,7 +90,7 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({ currentData }) =
                 name: 'Current Data',
                 date: params.date,
                 data: currentData,
-                total: currentData.reduce((sum, r) => sum + (r.Total || r.Subtotal || 0), 0)
+                total: currentData.reduce((sum, r) => sum + rowAmount(r), 0)
             });
         }
 
@@ -140,7 +141,7 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({ currentData }) =
                         name: snap.name || params.label,
                         date: params.date,
                         data: snap.data,
-                        total: snap.data.reduce((sum, r) => sum + (r.Total || r.Subtotal || 0), 0)
+                        total: snap.data.reduce((sum, r) => sum + rowAmount(r), 0)
                     };
                     setLoadedDatasets(prev => [...prev, newDataset]);
                 }
@@ -196,7 +197,7 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({ currentData }) =
         const latestTotals: Record<string, number> = {};
         latest.data.forEach(r => {
             const name = r[key] || 'Unknown';
-            latestTotals[name] = (latestTotals[name] || 0) + (r.Total || r.Subtotal || 0);
+            latestTotals[name] = (latestTotals[name] || 0) + rowAmount(r);
         });
 
         const topEntities = Object.entries(latestTotals)
@@ -214,7 +215,7 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({ currentData }) =
             const dsTotals: Record<string, number> = {};
             ds.data.forEach(r => {
                 const name = r[key] || 'Unknown';
-                dsTotals[name] = (dsTotals[name] || 0) + (r.Total || r.Subtotal || 0);
+                dsTotals[name] = (dsTotals[name] || 0) + rowAmount(r);
             });
 
             topEntities.forEach(entity => {
@@ -240,13 +241,13 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({ currentData }) =
         const currentTotals: Record<string, number> = {};
         current.data.forEach(r => {
             const k = r[key] || 'Unknown';
-            currentTotals[k] = (currentTotals[k] || 0) + (r.Total || r.Subtotal || 0);
+            currentTotals[k] = (currentTotals[k] || 0) + rowAmount(r);
         });
 
         const prevTotals: Record<string, number> = {};
         previous.data.forEach(r => {
             const k = r[key] || 'Unknown';
-            prevTotals[k] = (prevTotals[k] || 0) + (r.Total || r.Subtotal || 0);
+            prevTotals[k] = (prevTotals[k] || 0) + rowAmount(r);
         });
 
         // 2. Calculate Variance

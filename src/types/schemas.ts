@@ -3,6 +3,13 @@ import { parseMoney } from '../utils/parseNumber';
 
 const numberPreprocess = (val: unknown) => parseMoney(val);
 
+// Distinguishes "column absent/blank" (undefined) from "column present and
+// zero" (0), which numberPreprocess cannot: it maps both to 0.
+const optionalNumberPreprocess = (val: unknown) =>
+    val === undefined || val === null || (typeof val === 'string' && val.trim() === '')
+        ? undefined
+        : parseMoney(val);
+
 export const BillingRecordSchema = z.object({
     PartnerId: z.string().optional(),
     CustomerId: z.string().optional(),
@@ -30,6 +37,10 @@ export const BillingRecordSchema = z.object({
     Subtotal: z.preprocess(numberPreprocess, z.number().default(0)),
     TaxTotal: z.preprocess(numberPreprocess, z.number().default(0)),
     Total: z.preprocess(numberPreprocess, z.number().default(0)),
+    // Billed amount resolved at import time from whichever of Total/Subtotal
+    // the export actually carries; read it through rowAmount(). Optional so
+    // rows persisted before it existed stay distinguishable from a real 0.
+    Amount: z.preprocess(optionalNumberPreprocess, z.number().optional()),
     Currency: z.string().optional(),
     ChargeType: z.string().optional(),
     ConsumedQuantity: z.preprocess(numberPreprocess, z.number().default(0)),

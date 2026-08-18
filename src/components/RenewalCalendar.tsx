@@ -14,6 +14,7 @@ import { TermDot } from './renewals/TermDot';
 import { CalendarGrid } from './renewals/CalendarGrid';
 import { RenewalListView } from './renewals/RenewalListView';
 import { ESTCalendarPanel } from './renewals/ESTUploadPanel';
+import { rowAmount } from '../utils/amount';
 
 // ── Main Component ─────────────────────────────────────────────────────────────
 
@@ -70,7 +71,7 @@ export const RenewalCalendar: React.FC = () => {
                 endDate: end,
                 startDate,
                 quantity: row.Quantity ?? 0,
-                value: row.Total ?? row.Subtotal ?? 0,
+                value: rowAmount(row),
                 currency: row.Currency ?? row.PricingCurrency ?? 'EUR',
                 daysUntil,
                 isCancellable: daysSinceStart >= -1 && daysSinceStart <= 7,

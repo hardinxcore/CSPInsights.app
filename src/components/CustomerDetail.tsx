@@ -7,6 +7,7 @@ import { formatCurrency } from '../utils/format';
 import type { BillingRecord } from '../types/BillingData';
 import { useBillingStore } from '../store/billingStore';
 import { calculateSellPrice } from '../utils/pricing';
+import { rowAmount } from '../utils/amount';
 
 interface CustomerDetailProps {
     customerName: string;
@@ -42,7 +43,7 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({ customerName, ro
         const categories: Record<string, number> = {};
 
         rows.forEach(r => {
-            const cost = r.Total || r.Subtotal || 0;
+            const cost = rowAmount(r);
             const revenue = calculateSellPrice(r, globalMargin, marginRules);
 
             totalCost += cost;

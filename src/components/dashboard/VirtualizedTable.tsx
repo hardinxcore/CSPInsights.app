@@ -6,6 +6,7 @@ import { calculateSellPrice } from '../../utils/pricing';
 import { formatCurrency } from '../../utils/format';
 import { ALL_COLUMNS } from './types';
 import type { SortKey, SortConfig } from './types';
+import { rowAmount } from '../../utils/amount';
 
 interface VirtualizedTableProps {
     parentRef: React.RefObject<HTMLDivElement | null>;
@@ -127,7 +128,7 @@ export const VirtualizedTable: React.FC<VirtualizedTableProps> = ({
                 {/* Rows */}
                 {rowVirtualizer.getVirtualItems().map((virtualRow) => {
                     const row = sortedRows[virtualRow.index];
-                    const total = row.Total || row.Subtotal || 0;
+                    const total = rowAmount(row);
                     const sell = calculateSellPrice(row, globalMargin, marginRules);
 
                     return (

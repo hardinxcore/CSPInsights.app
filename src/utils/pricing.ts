@@ -1,11 +1,12 @@
 import type { BillingRecord } from '../types/BillingData';
+import { rowAmount } from './amount';
 
 export const calculateSellPrice = (
     row: BillingRecord,
     globalMargin: number,
     marginRules: Record<string, number>
 ): number => {
-    const cost = (row.Total || row.Subtotal || 0);
+    const cost = rowAmount(row);
 
     // Hierarchy: 
     // 1. Specific Customer Rule
