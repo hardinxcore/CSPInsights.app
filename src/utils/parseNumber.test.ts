@@ -50,6 +50,21 @@ describe('parseMoney', () => {
         expect(parseMoney('€ 1.234,56')).toBe(1234.56);
         expect(parseMoney('$1,234.56')).toBe(1234.56);
         expect(parseMoney('EUR 42')).toBe(42);
+        expect(parseMoney('42 EUR')).toBe(42);
+    });
+
+    it('parses scientific notation as emitted by Partner Center', () => {
+        // Regression: the exponent's minus sign used to be read as an
+        // accounting negative, turning "0E-20" into -20 and producing
+        // negative Azure usage totals per customer.
+        expect(parseMoney('0E-20')).toBe(0);
+        expect(parseMoney('0E-26')).toBe(0);
+        expect(parseMoney('2.16000000000E-7')).toBeCloseTo(2.16e-7, 12);
+        expect(parseMoney('1.5E+2')).toBe(150);
+        expect(parseMoney('1e5')).toBe(100000);
+        expect(parseMoney('-4.5E-3')).toBeCloseTo(-0.0045, 12);
+        expect(parseMoney('(1.5E+2)')).toBe(-150);
+        expect(parseMoney('€ 1.5E+2')).toBe(150);
     });
 
     it('returns 0 for unparseable input', () => {

@@ -1,7 +1,8 @@
 /**
  * Parses money/number values from CSV exports that may use either
  * US ("1,234.56") or EU ("1.234,56") formatting, accounting-style
- * negatives ("(1.23)"), trailing minus signs and currency symbols.
+ * negatives ("(1.23)"), trailing minus signs, currency symbols and
+ * scientific notation ("0E-20", "2.16E-7").
  *
  * Ambiguity note: values with a single separator followed by exactly
  * 3 digits are resolved using the invariant en-US format Partner Center
@@ -22,6 +23,16 @@ export const parseMoney = (val: unknown): number => {
     if (parenMatch) {
         negative = true;
         s = parenMatch[1];
+    }
+
+    // Scientific notation, as Partner Center emits for zero/very small values
+    // ("0E-20", "0E-26", "2.16000000000E-7"). This must be handled before the
+    // noise strip below, which would otherwise drop the "E" and read the
+    // exponent's minus sign as an accounting negative ("0E-20" -> -20).
+    const bare = s.replace(/[^0-9.,eE+-]/g, '');
+    if (/^[+-]?\d+(?:[.,]\d+)?[eE][+-]?\d+$/.test(bare)) {
+        const sciNum = parseFloat(bare.replace(',', '.'));
+        if (!isNaN(sciNum)) return negative ? -sciNum : sciNum;
     }
 
     // Strip currency symbols, spaces and other noise
