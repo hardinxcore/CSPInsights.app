@@ -44,18 +44,14 @@ export function useColumnWidths(
 
             for (let i = 0; i < limit; i++) {
                 const row = sortedRows[i];
-                let val = '';
 
-                if (col === 'TotalAmount') val = rowAmount(row).toFixed(2);
-                else if (col === 'SellPrice') val = calculateSellPrice(row, globalMargin, marginRules).toFixed(2);
-                else val = String(row[col as keyof BillingRecord] || '');
+                const val =
+                    col === 'TotalAmount' ? rowAmount(row).toFixed(2)
+                        : col === 'SellPrice' ? calculateSellPrice(row, globalMargin, marginRules).toFixed(2)
+                            : String(row[col as keyof BillingRecord] || '');
 
-                let w = 0;
-                if (context) {
-                    w = context.measureText(val).width + 32; // text + padding
-                } else {
-                    w = val.length * 8 + 32;
-                }
+                // text + padding
+                const w = context ? context.measureText(val).width + 32 : val.length * 8 + 32;
                 if (w > maxPx) maxPx = w;
             }
 
