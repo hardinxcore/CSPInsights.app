@@ -32,6 +32,19 @@
   --border-color: #E2E8F0;
   --border-hover: var(--brand-light-grey);
 
+  /* Translucent surfaces. These carried a hardcoded white, which stayed
+     light under dark mode while the text switched to light — unreadable. */
+  --surface-glass: rgba(255, 255, 255, 0.8);
+  --surface-glass-border: rgba(255, 255, 255, 0.5);
+  --surface-header: rgba(255, 255, 255, 0.9);
+  --gradient-text-from: var(--brand-grey);
+
+  --danger-surface: #FEF2F2;
+  --danger-border: #FECACA;
+  --danger-text: #B91C1C;
+  --danger-surface-strong: #FEE2E2;
+  --surface-row-alt: rgba(255, 255, 255, 0.3);
+
   /* Dark Mode Overrides */
   body.dark-mode {
     --bg-primary: #111827;
@@ -45,15 +58,33 @@
     /* Off-white */
     --text-secondary: #D1D5DB;
     /* Light Grey */
-    --text-tertiary: #9CA3AF;
+    --text-tertiary: #B4BCC8;
     /* Grey */
 
     --brand-bg-grey: #111827;
     --brand-bg-blue: #0c1524;
     /* Very dark blue */
 
+    --accent-primary: #FF7A3C;
     --border-color: #374151;
     --border-hover: #4B5563;
+
+    --surface-glass: rgba(31, 41, 55, 0.8);
+    --surface-glass-border: rgba(75, 85, 99, 0.6);
+    --surface-header: rgba(31, 41, 55, 0.92);
+    --gradient-text-from: #E5E7EB;
+
+    --danger-surface: rgba(127, 29, 29, 0.25);
+    --danger-border: #7F1D1D;
+    --danger-text: #FCA5A5;
+    --danger-surface-strong: rgba(127, 29, 29, 0.4);
+    --surface-row-alt: rgba(255, 255, 255, 0.04);
+
+    /* Both are used as text, where the light-mode reds and ambers drop
+       below 4.5:1 on the dark surfaces. */
+    --danger: #FCA5A5;
+    --warning: #FBBF24;
+    --success: #34D399;
   }
 
   --success: #10b981;
@@ -129,12 +160,71 @@ button {
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--surface-glass);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--surface-glass-border);
   border-radius: var(--radius-lg);
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+.primary-btn {
+  background: var(--brand-orange);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font: inherit;
+  font-weight: 600;
+}
+
+.close-btn {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.secondary-btn {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.secondary-btn:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--border-hover);
+}
+
+.btn-icon {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font: inherit;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-icon:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.btn-icon.active {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
 }
 
 .flex-center {
@@ -151,7 +241,7 @@ button {
 }
 
 .text-gradient {
-  background: linear-gradient(to right, var(--brand-grey), var(--brand-turquoise));
+  background: linear-gradient(to right, var(--gradient-text-from), var(--brand-turquoise));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

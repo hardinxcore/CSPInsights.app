@@ -77,7 +77,7 @@ export const InvoicePreview: React.FC<InvoicePreviewProps> = ({
             <div className="invoice-modal">
                 {/* Controls - Hidden on Print */}
                 <div className="invoice-controls no-print">
-                    <button onClick={handlePrint} className="secondary-btn" style={{ background: '#fff', border: '1px solid var(--border-color)', color: 'var(--text-primary)' }}>
+                    <button onClick={handlePrint} className="secondary-btn" style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', color: 'var(--text-primary)' }}>
                         <Printer size={16} />
                     </button>
 

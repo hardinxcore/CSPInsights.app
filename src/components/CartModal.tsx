@@ -441,8 +441,8 @@ export const CartModal: React.FC<CartModalProps> = ({ isOpen, onClose }) => {
                                     style={{
                                         padding: '0.75rem 1.5rem',
                                         border: '1px solid var(--border-color)',
-                                        background: 'white',
-                                        color: 'var(--success-color)',
+                                        background: 'var(--bg-secondary)',
+                                        color: 'var(--success)',
                                         borderRadius: 'var(--radius-md)',
                                         cursor: cartItems.length > 0 ? 'pointer' : 'not-allowed',
                                         display: 'flex', alignItems: 'center', gap: '0.5rem',

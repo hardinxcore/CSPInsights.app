@@ -244,11 +244,11 @@ export const SettingsPage: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 </div>
 
                 <div style={{ marginBottom: '2rem' }}>
-                    <h3 className="flex-center" style={{ gap: '0.5rem', marginBottom: '1rem', color: '#ef4444' }}>
+                    <h3 className="flex-center" style={{ gap: '0.5rem', marginBottom: '1rem', color: 'var(--danger-text)' }}>
                         <AlertTriangle size={20} /> Danger Zone
                     </h3>
-                    <div style={{ padding: '1rem', border: '1px solid #fecaca', borderRadius: '8px', background: '#fef2f2' }}>
-                        <p style={{ fontSize: '0.9rem', color: '#b91c1c', marginBottom: '1rem' }}>
+                    <div style={{ padding: '1rem', border: '1px solid var(--danger-border)', borderRadius: '8px', background: 'var(--danger-surface)' }}>
+                        <p style={{ fontSize: '0.9rem', color: 'var(--danger-text)', marginBottom: '1rem' }}>
                             Clearing data will remove all currently imported invoices and line items.
                             Metrics and charts will be reset. Saved snapshots are not affected.
                         </p>

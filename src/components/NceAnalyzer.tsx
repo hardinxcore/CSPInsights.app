@@ -5,6 +5,7 @@ import { formatCurrency } from '../utils/format';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend } from 'recharts';
 import { AlertTriangle, Calendar, CheckCircle, Filter, X } from 'lucide-react';
 import { rowAmount } from '../utils/amount';
+import { chartTooltipStyle, legendFormatter } from '../utils/chartTheme';
 
 export const NceAnalyzer: React.FC = () => {
     const { data } = useBillingStore();
@@ -234,9 +235,9 @@ export const NceAnalyzer: React.FC = () => {
                                 </Pie>
                                 <RechartsTooltip
                                     formatter={(value) => formatCurrency(typeof value === 'number' ? value : 0)}
-                                    contentStyle={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}
+                                    labelStyle={chartTooltipStyle.labelStyle} itemStyle={chartTooltipStyle.itemStyle} contentStyle={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}
                                 />
-                                <Legend
+                                <Legend formatter={legendFormatter}
                                     verticalAlign="middle"
                                     align="right"
                                     layout="vertical"

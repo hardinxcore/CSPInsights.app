@@ -3,6 +3,7 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pi
 import type { BillingRecord } from '../types/BillingData';
 import { formatCurrency } from '../utils/format';
 import { rowAmount } from '../utils/amount';
+import { chartTooltipStyle, legendFormatter } from '../utils/chartTheme';
 
 // Brand Palette: Orange (#FE5000), Turquoise (#00B5E2), Grey (#5B6770), Light Grey (#AAB4BA)
 const COLORS = ['#FE5000', '#00B5E2', '#5B6770', '#AAB4BA', '#F0F0F0', '#E5F6FD'];
@@ -74,8 +75,8 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({ data, onFilter
                                 borderRadius: '16px',
                                 fontSize: '0.75rem',
                                 fontWeight: 500,
-                                background: chartMode === 'customers' ? '#fff' : 'transparent',
-                                color: chartMode === 'customers' ? 'var(--brand-orange)' : 'var(--text-secondary)',
+                                background: chartMode === 'customers' ? 'var(--bg-secondary)' : 'transparent',
+                                color: chartMode === 'customers' ? 'var(--accent-primary)' : 'var(--text-secondary)',
                                 boxShadow: chartMode === 'customers' ? '0 2px 4px rgba(0,0,0,0.1)' : 'none',
                                 transition: 'all 0.2s ease'
                             }}
@@ -89,8 +90,8 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({ data, onFilter
                                 borderRadius: '16px',
                                 fontSize: '0.75rem',
                                 fontWeight: 500,
-                                background: chartMode === 'products' ? '#fff' : 'transparent',
-                                color: chartMode === 'products' ? 'var(--brand-orange)' : 'var(--text-secondary)',
+                                background: chartMode === 'products' ? 'var(--bg-secondary)' : 'transparent',
+                                color: chartMode === 'products' ? 'var(--accent-primary)' : 'var(--text-secondary)',
                                 boxShadow: chartMode === 'products' ? '0 2px 4px rgba(0,0,0,0.1)' : 'none',
                                 transition: 'all 0.2s ease'
                             }}
@@ -109,7 +110,7 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({ data, onFilter
                         <YAxis type="category" dataKey="name" width={120} tick={{ fontSize: 11 }} />
                         <Tooltip
                             formatter={(val: any) => formatCurrency(Number(val))}
-                            contentStyle={{ background: 'rgba(255,255,255,0.9)', borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}
+                            labelStyle={chartTooltipStyle.labelStyle} itemStyle={chartTooltipStyle.itemStyle} contentStyle={{ ...chartTooltipStyle.contentStyle, boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}
                         />
                         <Bar
                             dataKey="value"
@@ -155,9 +156,9 @@ export const DashboardCharts: React.FC<DashboardChartsProps> = ({ data, onFilter
                         </Pie>
                         <Tooltip
                             formatter={(val: any) => formatCurrency(Number(val))}
-                            contentStyle={{ background: 'rgba(255,255,255,0.9)', borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}
+                            labelStyle={chartTooltipStyle.labelStyle} itemStyle={chartTooltipStyle.itemStyle} contentStyle={{ ...chartTooltipStyle.contentStyle, boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}
                         />
-                        <Legend verticalAlign="bottom" height={36} />
+                        <Legend formatter={legendFormatter} verticalAlign="bottom" height={36} />
                     </PieChart>
                 </ResponsiveContainer>
             </div>

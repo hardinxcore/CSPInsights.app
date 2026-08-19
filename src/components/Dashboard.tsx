@@ -359,28 +359,28 @@ export const Dashboard: React.FC<DashboardProps> = ({ data, onReset, onClearData
                         <div
                             className="stat-card hover-card"
                             style={{
-                                borderLeftColor: '#ef4444',
-                                background: showAnomaliesOnly ? '#fee2e2' : '#fef2f2',
+                                borderLeftColor: 'var(--danger)',
+                                background: showAnomaliesOnly ? 'var(--danger-surface-strong)' : 'var(--danger-surface)',
                                 cursor: 'pointer',
-                                border: showAnomaliesOnly ? '2px solid #ef4444' : undefined,
+                                border: showAnomaliesOnly ? '2px solid var(--danger)' : undefined,
                                 transition: 'all 0.2s ease'
                             }}
                             onClick={() => setShowAnomaliesOnly(!showAnomaliesOnly)}
                             title={showAnomaliesOnly ? "Click to show all records" : "Click to show only refunds and potential errors"}
                         >
-                            <div className="stat-label" style={{ color: '#ef4444', display: 'flex', justifyContent: 'space-between' }}>
+                            <div className="stat-label" style={{ color: 'var(--danger-text)', display: 'flex', justifyContent: 'space-between' }}>
                                 Audit Anomalies
                                 {showAnomaliesOnly && <span style={{ fontSize: '0.7em', border: '1px solid currentColor', borderRadius: '4px', padding: '0 4px' }}>ACTIVE</span>}
                             </div>
                             {showAnomaliesOnly ? (
                                 <>
-                                    <div className="stat-value" style={{ color: '#ef4444' }}>{filteredRows.length}</div>
-                                    <div style={{ fontSize: '0.75rem', color: '#b91c1c' }}>Suspicious Records Found</div>
+                                    <div className="stat-value" style={{ color: 'var(--danger-text)' }}>{filteredRows.length}</div>
+                                    <div style={{ fontSize: '0.75rem', color: 'var(--danger-text)' }}>Suspicious Records Found</div>
                                 </>
                             ) : (
                                 <>
-                                    <div className="stat-value" style={{ color: '#ef4444' }}>{auditStats.refundsFound}</div>
-                                    <div style={{ fontSize: '0.75rem', color: '#b91c1c' }}>Total: {formatCurrency(auditStats.refundTotal)}</div>
+                                    <div className="stat-value" style={{ color: 'var(--danger-text)' }}>{auditStats.refundsFound}</div>
+                                    <div style={{ fontSize: '0.75rem', color: 'var(--danger-text)' }}>Total: {formatCurrency(auditStats.refundTotal)}</div>
                                 </>
                             )}
                         </div>

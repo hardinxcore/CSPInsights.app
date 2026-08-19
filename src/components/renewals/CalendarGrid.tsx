@@ -75,7 +75,7 @@ export const CalendarGrid: React.FC<{
                             <div style={{
                                 width: 22, height: 22, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
                                 fontSize: '0.8rem', fontWeight: isToday ? 700 : 400,
-                                color: isToday ? '#10B981' : isSelected ? 'var(--accent-primary)' : 'var(--text-secondary)',
+                                color: isToday ? 'var(--success)' : isSelected ? 'var(--accent-primary)' : 'var(--text-secondary)',
                                 background: isToday ? 'rgba(16,185,129,0.15)' : 'transparent',
                                 marginBottom: '0.3rem',
                             }}>

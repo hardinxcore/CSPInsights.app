@@ -5,6 +5,7 @@ import { useBillingStore } from '../store/billingStore';
 import { formatCurrency } from '../utils/format';
 import type { BillingRecord } from '../types/BillingData';
 import { rowAmount } from '../utils/amount';
+import { chartTooltipStyle, legendFormatter } from '../utils/chartTheme';
 
 const COLORS = ['#0078D4', '#50E6FF', '#004578', '#B3B0AD', '#F2F2F2', '#0078D4', '#50E6FF', '#004578', '#B3B0AD'];
 
@@ -436,7 +437,7 @@ export const AzureAnalyzer: React.FC = () => {
                                 ))}
                             </Pie>
                             <Tooltip formatter={(val: any) => formatCurrency(Number(val))} />
-                            <Legend
+                            <Legend formatter={legendFormatter}
                                 layout="vertical"
                                 align="right"
                                 verticalAlign="middle"
@@ -475,7 +476,7 @@ export const AzureAnalyzer: React.FC = () => {
                             />
                             <Tooltip
                                 formatter={(val: any) => formatCurrency(Number(val))}
-                                contentStyle={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}
+                                labelStyle={chartTooltipStyle.labelStyle} itemStyle={chartTooltipStyle.itemStyle} contentStyle={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}
                             />
                             <Bar
                                 dataKey="value"

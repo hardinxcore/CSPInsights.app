@@ -30,7 +30,7 @@
     font-size: 1.25rem;
     border-bottom: 1px solid var(--border-color);
     padding-bottom: var(--spacing-sm);
-    color: var(--brand-grey);
+    color: var(--text-secondary);
 }
 
 .data-table-container {
@@ -90,7 +90,7 @@ th {
     padding: 0.25rem 0.5rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-color);
-    background: #FFFFFF;
+    background: var(--bg-secondary);
     color: var(--text-primary);
     font-size: 0.75rem;
     outline: none;

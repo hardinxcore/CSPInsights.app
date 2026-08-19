@@ -7,6 +7,7 @@ import { formatCurrency } from '../utils/format';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, AreaChart, Area, Legend } from 'recharts';
 import { SeatRadar } from './SeatRadar';
 import { rowAmount } from '../utils/amount';
+import { chartTooltipStyle, legendFormatter } from '../utils/chartTheme';
 
 interface ComparisonViewProps {
     currentData: BillingRecord[];
@@ -428,7 +429,7 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({ currentData }) =
                                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color)" />
                                 <Tooltip
                                     formatter={(val: any) => formatCurrency(Number(val))}
-                                    contentStyle={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}
+                                    labelStyle={chartTooltipStyle.labelStyle} itemStyle={chartTooltipStyle.itemStyle} contentStyle={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}
                                 />
                                 <Area
                                     type="monotone"
@@ -454,9 +455,9 @@ export const ComparisonView: React.FC<ComparisonViewProps> = ({ currentData }) =
                                 <YAxis tickFormatter={(val) => `€${(val / 1000).toFixed(0)}k`} width={60} />
                                 <Tooltip
                                     formatter={(val: any) => formatCurrency(Number(val))}
-                                    contentStyle={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}
+                                    labelStyle={chartTooltipStyle.labelStyle} itemStyle={chartTooltipStyle.itemStyle} contentStyle={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}
                                 />
-                                <Legend />
+                                <Legend formatter={legendFormatter} />
                                 {trendStats.topEntities.map((entity, i) => (
                                     <Bar key={entity} dataKey={entity} stackId="a" fill={COLORS[i % COLORS.length]} />
                                 ))}

@@ -7,6 +7,7 @@ import { useBillingStore } from '../store/billingStore';
 import type { BillingRecord } from '../types/BillingData';
 import { TrendingUp, TrendingDown, Minus, ChevronUp, ChevronDown, X } from 'lucide-react';
 import { rowAmount } from '../utils/amount';
+import { chartTooltipStyle } from '../utils/chartTheme';
 
 // ── Category detection ─────────────────────────────────────────────────────────
 
@@ -84,12 +85,7 @@ function fmtDate(s: string | undefined): string {
 
 const axisStyle   = { fontSize: 11, fill: 'var(--text-tertiary)' };
 const gridStyle   = { stroke: 'var(--border-color)', strokeDasharray: '3 3' };
-const tooltipStyle = {
-    contentStyle: { background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '8px', fontSize: '0.82rem', color: 'var(--text-primary)' },
-    labelStyle:   { color: 'var(--text-primary)', fontWeight: 600 },
-    itemStyle:    { color: 'var(--text-secondary)' },
-    cursor:       { fill: 'var(--bg-tertiary)' },
-};
+const tooltipStyle = chartTooltipStyle;
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 

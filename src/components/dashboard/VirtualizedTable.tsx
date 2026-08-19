@@ -162,7 +162,7 @@ export const VirtualizedTable: React.FC<VirtualizedTableProps> = ({
                                 alignItems: 'center',
                                 height: '40px',
                                 borderBottom: expandedRows.has(virtualRow.index) ? 'none' : '1px solid var(--border-color)',
-                                background: selectedCustomers.has(row.CustomerName) ? 'rgba(0, 181, 226, 0.1)' : (virtualRow.index % 2 === 0 ? 'rgba(255,255,255,0.3)' : 'transparent'),
+                                background: selectedCustomers.has(row.CustomerName) ? 'rgba(0, 181, 226, 0.1)' : (virtualRow.index % 2 === 0 ? 'var(--surface-row-alt)' : 'transparent'),
                                 cursor: 'pointer'
                             }}>
                                 <div style={{ padding: '0.5rem', display: 'flex', justifyContent: 'center' }}>

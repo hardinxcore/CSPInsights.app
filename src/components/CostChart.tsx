@@ -4,6 +4,7 @@ import type { BillingRecord } from '../types/BillingData';
 import { formatCurrencyShort as formatCurrency } from '../utils/format';
 import './CostChart.css';
 import { rowAmount } from '../utils/amount';
+import { chartTooltipStyle } from '../utils/chartTheme';
 
 interface CostChartProps {
     data: BillingRecord[];
@@ -62,7 +63,7 @@ export const CostChart: React.FC<CostChartProps> = ({ data }) => {
                             tick={{ fontSize: 12, fill: 'var(--text-secondary)' }}
                         />
                         <Tooltip
-                            cursor={{ fill: 'var(--bg-tertiary)' }}
+                            cursor={{ fill: 'var(--bg-tertiary)' }} labelStyle={chartTooltipStyle.labelStyle} itemStyle={chartTooltipStyle.itemStyle}
                             contentStyle={{
                                 backgroundColor: 'var(--bg-secondary)',
                                 borderColor: 'var(--border-color)',
